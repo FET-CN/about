@@ -10,16 +10,6 @@ function App() {
 
   return (
     <div className="relative flex min-h-dvh flex-col overflow-hidden">
-      {/* 背景辉光（装饰，非海拔阴影） */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 left-[-12%] h-96 w-96 rounded-full bg-teal-400/10 blur-3xl dark:bg-teal-400/15"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-20 right-[-12%] h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl dark:bg-cyan-400/15"
-      />
-
       <main className="relative mx-auto my-auto grid w-full max-w-5xl gap-14 px-6 py-16 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-20 md:px-10 md:py-24">
         <section className="flex flex-col gap-10">
           <div className="flex flex-col gap-3">

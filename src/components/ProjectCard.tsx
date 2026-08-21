@@ -1,24 +1,65 @@
 import type { Project } from '../types'
+import { Icon } from './Icon'
 
 const cardClass =
-  'group flex w-full items-center gap-4 rounded-xl border border-zinc-200 bg-zinc-100 p-4 transition-colors hover:border-teal-500/40 hover:bg-white dark:border-white/5 dark:bg-[#161616] dark:hover:bg-[#1c1c1c]'
+  'group relative flex w-full items-center gap-4 rounded-xl bg-white p-4 ring-1 ring-black/5 transition-all hover:ring-black/10 dark:bg-zinc-900 dark:ring-white/5 dark:hover:bg-zinc-850'
 
 export function ProjectCard({ project }: { project: Project }) {
   const body = (
     <>
       {project.icon && (
         <span
-          className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-zinc-200/70 dark:bg-white/5"
-          style={project.accent ? { backgroundColor: `${project.accent}1a` } : undefined}
+          className={`relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg ${project.iconOwnBackground ? 'bg-white' : 'bg-zinc-100 dark:bg-white/5'}`}
+          style={
+            project.accent
+              ? {
+                  backgroundColor: project.accent,
+                }
+              : undefined
+          }
         >
-          <img
-            src={project.icon}
-            alt=""
-            width={28}
-            height={28}
-            loading="lazy"
-            className="h-7 w-7 object-contain"
-          />
+          {project.icon.startsWith('http') || project.icon.startsWith('/') ? (
+            <>
+              <img
+                src={project.icon}
+                alt=""
+                width={28}
+                height={28}
+                loading="lazy"
+                className={`${project.iconOwnBackground ? 'h-14 w-14 shrink-0' : 'h-7 w-7'} object-contain${project.iconInvert ? ' brightness-0 invert' : ''} dark:hidden`}
+              />
+              {project.iconDark && (
+                <img
+                  src={project.iconDark}
+                  alt=""
+                  width={28}
+                  height={28}
+                  loading="lazy"
+                  className="hidden h-7 w-7 object-contain dark:block"
+                />
+              )}
+              {!project.iconDark && (
+                <img
+                  src={project.icon}
+                  alt=""
+                  width={28}
+                  height={28}
+                  loading="lazy"
+                  className={`hidden ${project.iconOwnBackground ? 'h-14 w-14 shrink-0' : 'h-7 w-7'} object-contain${project.iconInvert ? ' brightness-0 invert' : ''} dark:block`}
+                />
+              )}
+            </>
+          ) : (
+            <Icon name={project.icon} className="h-5 w-5" />
+          )}
+          {project.badge && (
+            <span
+              className="absolute bottom-0 right-0 flex h-4 w-4 items-center justify-center rounded-sm"
+              style={project.accent ? { backgroundColor: project.accent } : undefined}
+            >
+              <Icon name={project.badge} className="h-2.5 w-2.5 text-white" />
+            </span>
+          )}
         </span>
       )}
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">

@@ -23,6 +23,15 @@ const ICONS: Record<string, IconDef> = {
   link: {
     d: 'M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 10a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5',
   },
+  terminal: {
+    d: 'M4 17l6-6-6-6M12 19h8',
+  },
+  'panels-top-left': {
+    d: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 9h18M9 9v12',
+  },
+  pencil: {
+    d: 'M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3Z',
+  },
 }
 
 export function Icon({ name, className }: { name: string; className?: string }) {
