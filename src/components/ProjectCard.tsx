@@ -26,7 +26,7 @@ export function ProjectCard({ project }: { project: Project }) {
                 width={28}
                 height={28}
                 loading="lazy"
-                className={`${project.iconOwnBackground ? 'h-14 w-14 shrink-0' : 'h-7 w-7'} object-contain${project.iconInvert ? ' brightness-0 invert' : ''} dark:hidden`}
+                className={`${project.iconOwnBackground ? 'h-16 w-16 shrink-0' : 'h-7 w-7'} object-contain${project.iconInvert ? ' brightness-0 invert' : ''} dark:hidden`}
               />
               {project.iconDark && (
                 <img
@@ -45,7 +45,7 @@ export function ProjectCard({ project }: { project: Project }) {
                   width={28}
                   height={28}
                   loading="lazy"
-                  className={`hidden ${project.iconOwnBackground ? 'h-14 w-14 shrink-0' : 'h-7 w-7'} object-contain${project.iconInvert ? ' brightness-0 invert' : ''} dark:block`}
+                  className={`hidden ${project.iconOwnBackground ? 'h-16 w-16 shrink-0' : 'h-7 w-7'} object-contain${project.iconInvert ? ' brightness-0 invert' : ''} dark:block`}
                 />
               )}
             </>
