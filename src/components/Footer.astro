@@ -1,0 +1,25 @@
+---
+import ArrowButton from "./ArrowButton.astro";
+import { LINKS } from "../data/links";
+import { footerPages } from "../lib/site";
+interface Props { marquee?: boolean }
+const { marquee = true } = Astro.props;
+const pages = await footerPages();
+---
+{marquee && (
+  <section class="outro" aria-hidden="true">
+    <div class="marquee" data-marquee><span>Crashing Tide,</span><span class="ghost">Echoing Surge.</span><span>Crashing Tide,</span><span class="ghost">Echoing Surge.</span></div>
+  </section>
+)}
+<footer class="footer">
+  <div class="container">
+    <nav class="big-links" aria-label="外部链接">
+      {LINKS.map((link) => <a class="has-arrow" href={link.url}>{link.label}<ArrowButton /></a>)}
+    </nav>
+    <div class="base">
+      <span>© 2026 FlowEcho Team. AGPL v3 or later</span>
+      {pages.length > 0 && <nav class="page-links" aria-label="站点信息">{pages.map((page) => <a href={`/${page.id}/`}>{page.data.title}</a>)}</nav>}
+      <span>Crashing Tide, Echoing Surge.</span>
+    </div>
+  </div>
+</footer>

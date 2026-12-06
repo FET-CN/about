@@ -1,0 +1,50 @@
+---
+/**
+ * The nav is not a bar: it is four corners of the screen, like a design tool's canvas chrome, drawn in
+ * difference blend over whatever is underneath.
+ *   top left      mark and wordmark (home)
+ *   top right     the site's layers: a stacked list; the selection frame (corner handles) marks where
+ *                 you are and glides to the item under the pointer
+ *   bottom left   which section you are in, numbered, rolling as you scroll
+ *   bottom right  how far down the page you are
+ * On phones the list folds into a 菜单 button that opens a full-screen index.
+ * Items follow the home page's order (作品, 博客, 成员), so the frame moves down the list as you scroll.
+ * It persists across page swaps (ClientRouter), so the markup is the same everywhere; nav.js fills it in.
+ */
+const LINKS = [
+  { key: "works", label: "作品", href: "/#works" },
+  { key: "blog", label: "博客", href: "/blog/" },
+  { key: "people", label: "成员", href: "/#people" },
+  { key: "community", label: "社区", href: "https://meow.flowecho.org/" },
+];
+---
+<div class="nav" transition:persist="nav" data-nav>
+  <div class="hud-scrim" aria-hidden="true"></div>
+  <div class="hud">
+    <a class="hud-brand" href="/" aria-label="FlowEcho 首页">
+      <img src="/assets/flowecho-logo-white.svg" alt="" width="28" height="28" />
+      <span>FlowEcho</span>
+    </a>
+    <nav class="hud-menu" aria-label="主导航" data-nav-links>
+      {LINKS.map((link) => <a href={link.href} data-nav-key={link.key}>{link.label}</a>)}
+      <span class="nav-select" aria-hidden="true" data-nav-select><span class="frame"><i></i><i></i><i></i><i></i></span></span>
+    </nav>
+    <button class="hud-toggle" type="button" aria-expanded="false" aria-controls="site-index" data-nav-toggle>
+      <span class="toggle-label"><span>菜单</span><span aria-hidden="true">关闭</span></span>
+    </button>
+    <div class="hud-where" aria-hidden="true">
+      <span class="hud-count" data-nav-count></span>
+      <span class="where" data-nav-where></span>
+    </div>
+    <div class="hud-progress" aria-hidden="true" data-nav-progress></div>
+  </div>
+  <div class="site-index" id="site-index" data-site-index hidden>
+    <nav aria-label="全部页面">
+      {LINKS.map((link, index) => (
+        <a href={link.href} data-index-link>
+          <span class="mask"><span><span class="num">{String(index + 1).padStart(2, "0")}</span>{link.label}</span></span>
+        </a>
+      ))}
+    </nav>
+  </div>
+</div>
