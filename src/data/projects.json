@@ -1,0 +1,53 @@
+{
+  "_comment": "Projects shown on the homepage, in display order. `repo` (owner/name) links GitHub stats; omit it for non-GitHub projects. `accent` tints the project's glow; `image` is a product screenshot (replace stand-ins with real captures later); `featured` puts it in the big showcase.",
+  "orgs": [
+    "FET-CN",
+    "pyrite-project"
+  ],
+  "projects": [
+    {
+      "name": "PyriteIDE",
+      "summary": "跨平台 MicroPython IDE",
+      "repo": "pyrite-project/pyrite-ide",
+      "url": "https://github.com/pyrite-project/pyrite-ide",
+      "icon": "pyrite-ide-icon.webp",
+      "image": "pyrite-ide-banner-2400.webp",
+      "accent": "#ff6a1a",
+      "featured": true
+    },
+    {
+      "name": "MeowPy",
+      "summary": "MicroPython 技术讨论区",
+      "url": "https://meow.flowecho.org/",
+      "icon": "meowpy-dark.svg",
+      "iconLight": "meowpy-light.svg",
+      "image": "meowpy-shot.webp",
+      "accent": "#19b8b0",
+      "iconBg": "#11161c"
+    },
+    {
+      "name": "PyriteSDK",
+      "summary": "用 Python 为 PyriteIDE 编写扩展",
+      "repo": "pyrite-project/pyrite-sdk",
+      "url": "https://github.com/pyrite-project/pyrite-sdk",
+      "icon": "pyrite-logo-white.svg",
+      "accent": "#f2541b",
+      "iconBg": "#f2541b"
+    },
+    {
+      "name": "PyriteCLI",
+      "summary": "专注于 MicroPython 开发板的命令行工具",
+      "repo": "pyrite-project/pyrite-cli",
+      "url": "https://github.com/pyrite-project/pyrite-cli",
+      "icon": "pyrite-cli-icon.webp",
+      "accent": "#e65100"
+    },
+    {
+      "name": "mPython3 IDE Enhanced",
+      "summary": "为 mPython3 IDE 实现 Agent 集成与若干优化",
+      "repo": "FET-CN/mPython3-IDE-Enhanced",
+      "url": "https://github.com/FET-CN/mPython3-IDE-Enhanced",
+      "accent": "#3d6bff"
+    }
+  ]
+}

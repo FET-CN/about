@@ -1,0 +1,135 @@
+{
+  "_comment": "Hand-edited member list. Only `github` (the GitHub login) is required; everything else overrides or adds to what GitHub provides. `username` is used for the /~username URL (falls back to the GitHub login); `name` is the nickname shown on the site (falls back to the username, then the GitHub name). `avatar` replaces the GitHub avatar (/assets/… or https://). `tagline` is a one-line self-introduction shown large on the member page; `works` are hand-picked pieces shown before the GitHub-derived ones; `links` are extra links (personal site, email). `pgpKey` is an ASCII-armored OpenPGP public key, served at /~username.asc (and .gpg); `sshKeys` are authorized_keys lines, served at /~username.keys. Entries marked `_sample: true` contain placeholder text for the prototypes and must be replaced by the member. `facts` is a list of the member's own fields ({ label, value, url? }), shown on the member page in order; the first two also appear on the first screen (bottom left and bottom right). A longer personal space lives in src/content/spaces/<github>.md. To change a member's GitHub login use Crafting (it also renames the space and updates post authors).",
+  "stanceQuestions": [
+    {
+      "id": "indent",
+      "question": "缩进",
+      "options": [
+        "Tab",
+        "空格"
+      ]
+    },
+    {
+      "id": "board",
+      "question": "最常摸的板子"
+    },
+    {
+      "id": "editor",
+      "question": "主力编辑器"
+    }
+  ],
+  "members": [
+    {
+      "github": "eliot-flowecho",
+      "username": "eliot",
+      "_sample": false,
+      "tagline": "把想法塑造成清晰、独特、经得起时间的作品。",
+      "facts": [
+        {
+          "label": "身份",
+          "value": "网页与品牌设计"
+        },
+        {
+          "label": "所在地",
+          "value": "Amsterdam"
+        }
+      ],
+      "about": "我是 Eliot，独立的网页与品牌设计师、顾问，也是 FlowEcho 的一员，在各个项目里负责品牌和视觉方向。",
+      "stances": {
+        "indent": "Tab",
+        "editor": "Zed"
+      },
+      "works": [
+        {
+          "name": "PyriteIDE",
+          "role": "Logo 设计与 UI 设计负责人",
+          "detail": "设计了 Logo，主导了产品界面。",
+          "repo": "pyrite-project/pyrite-ide"
+        },
+        {
+          "name": "FlowEcho",
+          "role": "视觉艺术指导",
+          "detail": "定下品牌调性，打好设计系统的基础。"
+        },
+        {
+          "name": "MeowPy",
+          "role": "早期视觉方向、品牌与 Logo",
+          "detail": "从一开始就定义了它的视觉语言。",
+          "url": "https://meow.flowecho.org/"
+        },
+        {
+          "name": "Town Square",
+          "role": "视觉与品牌",
+          "detail": "血染钟楼线上版的视觉美术和品牌形象。"
+        }
+      ],
+      "links": [
+        {
+          "label": "个人站点",
+          "url": "https://eliot.flowecho.org/"
+        },
+        {
+          "label": "eliot@flowecho.org",
+          "url": "mailto:eliot@flowecho.org"
+        }
+      ],
+      "_source": "Taken from https://eliot.flowecho.org/ (about + projects), translated to Chinese."
+    },
+    {
+      "github": "Can1425",
+      "username": "Can",
+      "_sample": true,
+      "tagline": "示例：想让每块开发板都有一个好用的编辑器。",
+      "facts": [
+        {
+          "label": "身份",
+          "value": "示例：PyriteIDE 维护者"
+        },
+        {
+          "label": "爱好",
+          "value": "示例：摄影"
+        }
+      ],
+      "about": "示例自述：这里写一两段自己的话。",
+      "stances": {
+        "indent": "Tab",
+        "board": "示例：ESP32-S3"
+      },
+      "works": [],
+      "links": []
+    },
+    {
+      "github": "gxxk-dev",
+      "username": "gxxk",
+      "_sample": true,
+      "tagline": null,
+      "facts": [],
+      "about": null,
+      "stances": {},
+      "works": [],
+      "links": []
+    },
+    {
+      "github": "LPLPLPLPLPLPLP",
+      "username": "lp",
+      "_sample": true,
+      "tagline": "示例：命令行里也能把板子玩明白。",
+      "facts": [
+        {
+          "label": "身份",
+          "value": "示例：PyriteCLI"
+        },
+        {
+          "label": "爱好",
+          "value": "示例：游戏"
+        }
+      ],
+      "about": null,
+      "stances": {
+        "indent": "空格"
+      },
+      "works": [],
+      "links": []
+    }
+  ]
+}
