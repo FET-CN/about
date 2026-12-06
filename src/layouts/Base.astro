@@ -1,0 +1,81 @@
+---
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { ClientRouter } from "astro:transitions";
+import "misans/lib/Normal/MiSans-Regular.min.css";
+import "misans/lib/Normal/MiSans-Medium.min.css";
+import "misans/lib/Normal/MiSans-Bold.min.css";
+import "misans/lib/Normal/MiSans-Heavy.min.css";
+import "@fontsource/spline-sans-mono/400.css";
+import "@fontsource/spline-sans-mono/500.css";
+import "lenis/dist/lenis.css";
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  marquee?: boolean;
+  /** Keep the page out of search engines (unlisted posts). */
+  noindex?: boolean;
+  /** Which page script app.js mounts (see pages in src/scripts/app.js). */
+  page?: string;
+}
+const {
+  title,
+  description = "FlowEcho 是一群第三方开发者，为掌控板与 MicroPython 写编辑器、命令行工具、扩展接口，也经营一个社区。",
+  image,
+  marquee = false,
+  noindex = false,
+  page = "plain",
+} = Astro.props;
+const fullTitle = title ? `${title} \\ FlowEcho` : "FlowEcho";
+// Inlined so the loading screen can draw the mark on first paint, before any request finishes.
+// Written as the public path so Crafting's asset library sees that this file is in use.
+const LOGO = "/assets/flowecho-logo.svg";
+const logoMarkup = readFileSync(path.join(process.cwd(), "public", LOGO), "utf8");
+---
+<!doctype html>
+<html lang="zh-CN" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={image} />}
+    <ClientRouter fallback="swap" />
+    <noscript><style>.curtain { display: none !important; } .nav .hud { opacity: 1 !important; }</style></noscript>
+    <slot name="head" />
+  </head>
+  <body data-page={page}>
+    <!--
+      One curtain for the whole visit (scripts/curtain.js). On a full load it is the loading screen,
+      animated by CSS from first paint; on in-site navigation a tall sheet sweeps through the screen.
+    -->
+    <div class="curtain is-loading" aria-hidden="true" transition:persist="curtain" data-curtain>
+      <div class="curtain-layer curtain-accent"></div>
+      <div class="curtain-layer curtain-panel">
+        <div class="preload" data-preload>
+          <span class="preload-mark" set:html={logoMarkup} />
+          <span class="preload-name">FlowEcho</span>
+          <span class="preload-bar"><span class="preload-count"></span></span>
+        </div>
+      </div>
+      <div class="sheet" data-sheet></div>
+    </div>
+    <Nav />
+    <slot />
+    <Footer marquee={marquee} />
+  </body>
+</html>
+
+<script>
+  import "../scripts/app.js";
+</script>
