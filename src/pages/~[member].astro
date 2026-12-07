@@ -1,0 +1,195 @@
+---
+import Base from "../layouts/Base.astro";
+import ArrowButton from "../components/ArrowButton.astro";
+import BackLink from "../components/BackLink.astro";
+import PostList from "../components/PostList.astro";
+import { getCollection, render } from "astro:content";
+import "../styles/member.css";
+import "../styles/blog.css";
+import { groupFingerprint } from "../lib/keys.mjs";
+import { members, getPosts, profilePosts, memberHref, avatarAt, collectWorks, figures, projectForRepo, repoShortName, dotDate, pad, type Member } from "../lib/site";
+
+export function getStaticPaths() {
+  return members.map((member) => ({ params: { member: member.slug }, props: { member } }));
+}
+
+interface Props { member: Member }
+const { member } = Astro.props;
+
+const MAX_RELEASES = 10;
+const index = members.indexOf(member);
+const next = members.length > 1 ? members[(index + 1) % members.length] : null;
+const works = collectWorks(member);
+const numbers = figures(member);
+const posts = profilePosts(await getPosts(), member);
+const lead = member.about ?? member.bio;
+
+// The member's own fields, in their order; the first two also sit on the first screen.
+const facts = member.facts;
+const [heroLeft, heroRight] = facts;
+// Optional personal space (src/content/spaces/<github login>.md).
+// Most members have no personal space; looking it up in the collection avoids getEntry's "not found" warning.
+const space = (await getCollection("spaces")).find((entry) => entry.id === member.github.toLowerCase());
+// An empty space (just created, nothing written yet) doesn't show.
+const { Content: SpaceContent } = space?.body?.trim() ? await render(space) : { Content: null };
+
+const blogUrl = member.blog ? (member.blog.startsWith("http") ? member.blog : `https://${member.blog}`) : null;
+const links = [
+  { label: `GitHub @${member.github}`, url: member.githubUrl },
+  ...(blogUrl && !member.links.some((link) => link.url.replace(/\/$/, "") === blogUrl.replace(/\/$/, "")) ? [{ label: "个人网站", url: blogUrl }] : []),
+  ...member.links,
+];
+const keyDate = (iso: string) => iso.slice(0, 10);
+const site = (Astro.site?.host ?? "flowecho.org");
+/** Dev only: lets Crafting's preview map clicks back to fields. */
+const crafting = import.meta.env.DEV;
+---
+<Base page="member" title={member.displayName} description={member.tagline ?? `${member.displayName} 是 FlowEcho 的成员。`} image={avatarAt(member.avatar, 600)}>
+  {member.pgp && <link slot="head" rel="pgpkey" type="application/pgp-keys" href={`/~${member.slug}.asc`} />}
+  <main class="member">
+    <section class="m-hero" data-nav-label={`~${member.slug}`}>
+      <div class="row row-top"><BackLink href="/#people" label="全部成员" /><span></span><span>{pad(index + 1)} / {pad(members.length)}</span></div>
+      <h1 data-name data-crafting={crafting ? "member.name" : undefined}>{member.displayName}</h1>
+      <div class="row row-bottom">
+        <span data-crafting={crafting && heroLeft ? "member.facts" : undefined}>{heroLeft?.value ?? "成员"}{heroLeft && member.sample && <> <span class="sample">示例内容</span></>}</span>
+        <span></span>
+        <span data-crafting={crafting && heroRight ? "member.facts" : undefined}>{heroRight ? (heroRight.url ? <a href={heroRight.url}>{heroRight.value}</a> : heroRight.value) : <a href={member.githubUrl}>@{member.github}</a>}</span>
+      </div>
+    </section>
+
+    {(member.tagline || numbers.length > 0) && (
+      <section class="m-statement">
+        <div class="container">
+          {member.tagline && <p class="big" data-statement data-crafting={crafting ? "member.tagline" : undefined}>{member.tagline}</p>}
+          {member.tagline && member.sample && <p class="sample-line"><span class="sample">示例内容</span></p>}
+          {numbers.length > 0 && (
+            <dl class="figures">
+              {numbers.map(([value, label]) => <div><dt>{label}</dt><dd data-count={value}>{value}</dd></div>)}
+            </dl>
+          )}
+        </div>
+      </section>
+    )}
+
+    {works.length > 0 && (
+      <section class="m-works">
+        <div class="pin"><h2>作品</h2></div>
+        <div class="cards">
+          {works.map((work, i) => {
+            const Tag = work.url ? "a" : "div";
+            return (
+              <Tag class:list={["card", { "has-arrow": work.url }]} href={work.url ?? undefined} style={work.accent ? `--accent:${work.accent}` : undefined} data-card data-crafting={crafting ? "member.works" : undefined}>
+                <span class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <div class="top">
+                  <span class="swatch">{pad(i + 1)}</span>
+                  {work.icon && <img class:list={{ mark: work.iconBg }} src={work.icon} alt="" width="36" height="36" />}
+                </div>
+                <div class="bottom">
+                  <div>
+                    <h3>{work.name}</h3>
+                    {work.role && <p class="role">{work.role}</p>}
+                    {work.detail && <p class="detail">{work.detail}</p>}
+                  </div>
+                  {work.url && <ArrowButton size="sm" />}
+                </div>
+              </Tag>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
+    <section class="m-about">
+      <div class="container">
+        <figure class="portrait" data-portrait data-crafting={crafting ? "member.avatar" : undefined}>
+          <img src={avatarAt(member.avatar, 720)} alt={`${member.displayName} 的头像`} crossorigin="anonymous" id="avatar" width="720" height="720" />
+          <span class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <figcaption class="caption"><span>@{member.github}</span><span>{member.displayName}</span></figcaption>
+        </figure>
+        <div class="text">
+          {lead && <p class="lead" data-reveal data-crafting={crafting ? "member.about" : undefined}>{lead}{member.about && member.sample && <> <span class="sample">示例内容</span></>}</p>}
+          {(facts.length > 0 || member.stances.length > 0) && (
+            <dl class="facts" data-reveal data-crafting={crafting ? "member.facts" : undefined}>
+              {facts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.url ? <a href={fact.url}>{fact.value}</a> : fact.value}{member.sample && <> <span class="sample">示例内容</span></>}</dd></div>)}
+              {member.stances.map((stance) => (
+                <div class="stance">
+                  <dt>{stance.question}</dt>
+                  <dd>{stance.answer}{(stance.options ?? []).filter((option) => option !== stance.answer).map((option) => <span class="off">{option}</span>)}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <nav class="m-links" aria-label={`${member.displayName} 的链接`} data-reveal>
+            {links.map((link) => <a class="has-arrow" href={link.url}>{link.label}<ArrowButton size="sm" /></a>)}
+          </nav>
+          {(member.pgp || member.ssh.length > 0) && (
+            <dl class="facts m-keys" data-reveal data-crafting={crafting ? "member.keys" : undefined}>
+              {member.pgp && (
+                <div>
+                  <dt>PGP 公钥</dt>
+                  <dd>
+                    <a class="fingerprint" href={`/~${member.slug}.asc`} title="下载公钥">{groupFingerprint(member.pgp.fingerprint)}</a>
+                    <span class="key-meta">
+                      {member.pgp.algorithm}，{keyDate(member.pgp.created)} 创建{member.pgp.expires && `，${keyDate(member.pgp.expires)} 到期`}{member.pgp.revoked && "，已吊销"}
+                    </span>
+                    <code class="key-use">curl -sL {site}/~{member.slug}.asc | gpg --import</code>
+                  </dd>
+                </div>
+              )}
+              {member.ssh.length > 0 && (
+                <div>
+                  <dt>SSH 公钥</dt>
+                  <dd>
+                    {member.ssh.map((key) => (
+                      <span class="ssh-key"><a class="fingerprint" href={`/~${member.slug}.keys`} title="下载全部 SSH 公钥">{key.fingerprint}</a><span class="key-meta">{key.type.replace(/^ssh-/, "")}{key.comment && `，${key.comment}`}</span></span>
+                    ))}
+                  </dd>
+                </div>
+              )}
+            </dl>
+          )}
+        </div>
+      </div>
+    </section>
+
+    {SpaceContent && (
+      <section class="m-space" data-nav-label={space.data.title}>
+        <div class="container m-space-inner">
+          <h2 class="m-space-title" data-reveal>{space.data.title}</h2>
+          <div class="prose" data-prose data-crafting-space={crafting ? member.github.toLowerCase() : undefined}><SpaceContent /></div>
+        </div>
+      </section>
+    )}
+
+    {member.releases.length > 0 && (
+      <section class="m-releases" data-releases>
+        <div class="container head"><h2>发布</h2><span class="label">{pad(member.releases.length)} 个版本</span></div>
+        <div class="track" data-track>
+          {member.releases.slice(0, MAX_RELEASES).map((release) => (
+            <a class="tag" href={release.url}>
+              <strong>{release.tag}</strong>
+              <span>{projectForRepo(release.repo)?.name ?? repoShortName(release.repo)}　{dotDate(release.publishedAt)}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {posts.length > 0 && (
+      <section class="m-posts">
+        <div class="container">
+          <div class="head"><h2>文章</h2><span class="label">{pad(posts.length)} 篇</span></div>
+          <PostList posts={posts} id="member" showAuthor={false} />
+        </div>
+      </section>
+    )}
+
+    {next && (
+      <a class="next-run" href={memberHref(next)} aria-label={`下一位成员：${next.displayName}`}>
+        <span class="label">下一位</span>
+        <span class="run" aria-hidden="true">{Array.from({ length: 6 }, () => <><span>{next.displayName}</span><span class="sep">//</span></>)}</span>
+      </a>
+    )}
+  </main>
+</Base>
+
