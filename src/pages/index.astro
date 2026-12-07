@@ -1,0 +1,185 @@
+---
+import Base from "../layouts/Base.astro";
+import ArrowButton from "../components/ArrowButton.astro";
+import PostList from "../components/PostList.astro";
+import showcase from "../data/showcase.json";
+import { members, projects, getPosts, listedPosts, memberHref, avatarAt, starsLabel, pad, dotDate } from "../lib/site";
+
+const HOME_POST_COUNT = 3;
+// Member placements on a 12-column grid; the pattern repeats for any number of members.
+const PEOPLE_LAYOUT = [
+  { column: "1 / span 4", offset: "0", speed: -0.06 },
+  { column: "6 / span 3", offset: "22vh", speed: 0.1 },
+  { column: "10 / span 3", offset: "6vh", speed: -0.02 },
+  { column: "3 / span 3", offset: "2vh", speed: 0.08 },
+  { column: "8 / span 4", offset: "16vh", speed: -0.05 },
+];
+
+const featured = projects.find((project) => project.featured) ?? projects[0];
+const others = projects.filter((project) => project !== featured);
+const allPosts = await getPosts();
+const posts = listedPosts(allPosts).slice(0, HOME_POST_COUNT);
+// The scroll story under the featured project, and the blog post for its latest release.
+const story = showcase.project === featured.name ? showcase : null;
+const latestNote = listedPosts(allPosts).find((post) => post.data.tags.includes(featured.name) && post.data.tags.includes("发布"));
+const release = featured.stats?.latestRelease;
+const initials = (name: string) => name.replace(/[^A-Za-z0-9]/g, "").slice(0, 2);
+---
+<Base page="home" marquee>
+  <main>
+    <section class="hero hero-line" data-hero data-nav-label="Crashing Tide, Echoing Surge.">
+      <div class="light" aria-hidden="true"><span class="beam-1"></span><span class="beam-2"></span><span class="beam-3"></span></div>
+      <div class="container">
+        <h1 data-hero-title>
+          <span class="line"><span class="mask"><span>我们是 FlowEcho，</span></span></span>
+          <span class="line"><span class="mask"><span>让掌控板与 MicroPython</span></span></span>
+          <span class="line"><span class="mask"><span>走得更远。</span></span></span>
+        </h1>
+      </div>
+    </section>
+
+    <section class="manifesto" data-nav-label="关于">
+      <div class="container">
+        <span class="index">关于</span>
+        <p class="big" data-manifesto>FlowEcho 是一群第三方开发者。我们为掌控板与 MicroPython 写编辑器、命令行工具、扩展接口，也经营一个社区。代码都在 GitHub 上，以 AGPL 开源。</p>
+      </div>
+    </section>
+
+    <section class="featured" data-featured data-nav-label={featured.name} data-nav-section="works">
+      <div class="stage" data-featured-stage>
+        <div class="stage-inner" data-featured-inner>
+        <h2 class="title" data-featured-title>{featured.name}</h2>
+        <div class="feature-media" data-featured-media><img src={featured.imageUrl} alt={`${featured.name} 在桌面端和手机上的界面`} width="2400" height="810" /></div>
+        {release && <p class="caption c-tl" data-featured-caption><strong>{release.tag}</strong>{new Date(release.publishedAt).toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" })}</p>}
+        <p class="caption c-bl" data-featured-caption><strong>{featured.summary}</strong>{featured.stats && starsLabel(featured.stats.stars)}</p>
+        <p class="caption c-br" data-featured-caption><a class="arrow-link has-arrow" href={featured.url}>查看项目<ArrowButton /></a></p>
+
+        {story && (
+          <div class="story" style={`--accent:${featured.accent}`} aria-hidden="true" data-story={JSON.stringify({ tourRatio: story.tour.ratio, stops: story.tour.stops.map((stop) => stop.rect), detailsRatio: story.details.ratio })}>
+            <div class="story-copy">
+              {[...story.tour.stops, ...story.details.cards].map((step) => (
+                <div class="story-caption" data-story-caption>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              ))}
+            </div>
+            <div class="story-view" data-story-view>
+              <div class="story-canvas" data-story-canvas="tour" style={`aspect-ratio:${story.tour.ratio}`}>
+                <img src={`/assets/${story.tour.image}`} alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="story-canvas" data-story-canvas="details" style={`aspect-ratio:${story.details.ratio}`}>
+                <img src={`/assets/${story.details.image}`} alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="story-dim" data-story-dim></div>
+              {story.details.cards.map((card) => (
+                <figure class="story-card" style={Object.entries(card.place).map(([key, value]) => `${key}:${value}`).join(";")} data-story-card data-depth={card.depth}>
+                  <img src={`/assets/${card.image}`} alt="" loading="lazy" decoding="async" style={`aspect-ratio:${card.ratio}`} />
+                </figure>
+              ))}
+              <span class="frame story-select" data-story-select><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="story-band" data-story-band>
+              <p class="band-title">{story.connect.title}</p>
+              <div class="band-track" data-band-track>{story.connect.words.map((word) => <span class="band-word">{word}</span>)}</div>
+            </div>
+            <div class="story-end" data-story-end>
+              <p class="end-name">{featured.name}</p>
+              <p class="end-version">{release?.tag ?? ""}</p>
+              <div class="end-links">
+                {latestNote && <a class="arrow-link has-arrow" href={latestNote.href}>读这一版的发布说明<ArrowButton size="sm" /></a>}
+                <a class="arrow-link has-arrow" href={featured.url}>在 GitHub 上查看<ArrowButton size="sm" /></a>
+              </div>
+            </div>
+          </div>
+        )}
+        </div>
+      </div>
+
+      {story && (
+        <div class="story-flat container">
+          {story.tour.stops.slice(1).map((stop) => (
+            <div class="flat-step"><h3>{stop.title}</h3><p>{stop.text}</p></div>
+          ))}
+          <img class="flat-shot" src={`/assets/${story.tour.image}`} alt={story.tour.alt} loading="lazy" />
+          {story.details.cards.map((card) => (
+            <div class="flat-step">
+              <img src={`/assets/${card.image}`} alt={card.title} loading="lazy" style={`aspect-ratio:${card.ratio}`} />
+              <h3>{card.title}</h3>
+              <p>{card.text}</p>
+            </div>
+          ))}
+          <p class="flat-words">{story.connect.words.map((word) => <span>{word}</span>)}</p>
+        </div>
+      )}
+    </section>
+
+    <section class="works" id="works" data-nav-label="作品" data-nav-section="works">
+      <div class="container">
+        <div class="section-head"><h2 data-split-head>其他作品</h2><span class="index">{pad(others.length)} 项</span></div>
+        <ul class="work-list">
+          {others.map((project, index) => (
+            <li class="work-row" data-work-row>
+              <a class="has-arrow" href={project.url} data-preview={index} data-crafting={import.meta.env.DEV ? `project:${project.name}` : undefined}>
+                <span class="index">{pad(index + 2)}</span>
+                <span class="name">{project.name}</span>
+                <span class="summary">{project.summary}</span>
+                <span class="meta">{project.stats ? starsLabel(project.stats.stars) : "社区站点"}</span>
+                <ArrowButton />
+                {project.imageUrl && <span class="thumb"><img src={project.imageUrl} alt="" loading="lazy" /></span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+    <div class="preview" aria-hidden="true" data-preview-box>
+      {others.map((project) =>
+        project.imageUrl ? (
+          <div class="slide"><img class="cover" src={project.imageUrl} alt="" loading="lazy" /></div>
+        ) : (
+          <div class="slide plain" style={`--accent:${project.accent}`}>
+            {project.iconUrl ? <img src={project.iconUrl} alt="" /> : <span class="initials">{initials(project.name)}</span>}
+          </div>
+        ),
+      )}
+    </div>
+
+    {posts.length > 0 && (
+      <section class="blog-section" id="blog" data-nav-label="博客" data-nav-section="blog">
+        <div class="container">
+          <div class="section-head"><h2 data-split-head>博客</h2><a class="arrow-link has-arrow" href="/blog/">全部文章<ArrowButton size="sm" /></a></div>
+          <PostList posts={posts} id="home" />
+        </div>
+      </section>
+    )}
+
+    <section class="people-section" id="people" data-nav-label="成员" data-nav-section="people">
+      <div class="container">
+        <div class="section-head"><h2 data-split-head>成员</h2><span class="index">{pad(members.length)} 人</span></div>
+        <div class="people">
+          {members.map((member, index) => {
+            const place = PEOPLE_LAYOUT[index % PEOPLE_LAYOUT.length];
+            return (
+              <a class="person has-arrow" href={memberHref(member)} style={`grid-column:${place.column};margin-top:${place.offset}`} data-person data-speed={place.speed}>
+                <span class="index">{pad(index + 1)}</span>
+                <span class="portrait">
+                  <img src={avatarAt(member.avatar, 640)} alt="" loading="lazy" data-portrait />
+                </span>
+                <span class="cap">
+                  <span>
+                    <span class="name">{member.displayName}</span>
+                    <span class="path">/~{member.slug}{member.totalCommits > 0 && `　${member.totalCommits} 次提交`}</span>
+                  </span>
+                  <ArrowButton />
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  </main>
+
+</Base>
+

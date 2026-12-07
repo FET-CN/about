@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import ArrowButton from "../components/ArrowButton.astro";
+---
+<Base title="没有这个页面">
+  <main class="not-found container">
+    <h1>没有这个页面</h1>
+    <p><a class="arrow-link has-arrow" href="/">回到首页<ArrowButton /></a></p>
+  </main>
+</Base>
+
+<style>
+  .not-found { min-height: 80svh; display: grid; place-content: center; justify-items: center; gap: 32px; text-align: center; }
+  .not-found h1 { font-size: clamp(3rem, 8vw, 7.5rem); font-weight: var(--w-heavy); letter-spacing: -0.04em; line-height: 1.1; }
+</style>
