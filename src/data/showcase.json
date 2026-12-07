@@ -1,0 +1,85 @@
+{
+  "_comment": "The featured project's scroll story on the home page (after its banner grows to full bleed). `tour`: a camera moves over one big screenshot; each stop frames `rect` = [x, y, width, height] as fractions of the image and shows its caption. `details`: a second screenshot with close-up cards floating over it. `connect`: words that run across the screen. `ratio` is the image's width / height. Images live in public/assets/.",
+  "project": "PyriteIDE",
+  "tour": {
+    "image": "pyrite/workspace.webp",
+    "ratio": 1.6943,
+    "alt": "PyriteIDE v1.3 的工作区：文件树、两个编辑器分组、符号大纲和底部的问题面板",
+    "stops": [
+      {
+        "rect": [0.03, 0.035, 0.94, 0.89],
+        "title": "一个窗口，装下整块板子",
+        "text": "文件、编辑器、控制台和设备都在同一个工作区里。布局随会话保存，下次打开还是原样。"
+      },
+      {
+        "rect": [0.265, 0.125, 0.71, 0.53],
+        "title": "编辑器分组",
+        "text": "标签拖到边缘就拆分，向右、向下都行；控制台也能拖进分组，和代码并排。符号大纲常驻一侧。"
+      },
+      {
+        "rect": [0.265, 0.645, 0.705, 0.26],
+        "title": "问题一目了然",
+        "text": "错误与警告按文件分组；REPL 里的报错回溯可以点击，直接跳到出错的那一行。"
+      },
+      {
+        "rect": [0.065, 0.575, 0.205, 0.215],
+        "title": "连上设备",
+        "text": "多块板子可以同时保持连接；项目文件同步前先列出两边的差异，确认后再传。"
+      }
+    ]
+  },
+  "details": {
+    "image": "pyrite/editor.webp",
+    "ratio": 1.4249,
+    "alt": "PyriteIDE v1.2 的编辑器与 REPL",
+    "cards": [
+      {
+        "image": "pyrite/command-palette.webp",
+        "ratio": 1.3205,
+        "place": {
+          "left": "4%",
+          "top": "8%",
+          "width": "46%"
+        },
+        "depth": 1.4,
+        "title": "命令面板",
+        "text": "Ctrl/Cmd + P 打开文件，Ctrl/Cmd + Shift + P 检索命令。拆分、切换面板、恢复关闭的标签，都在这里。"
+      },
+      {
+        "image": "pyrite/lsp.webp",
+        "ratio": 2.9396,
+        "place": {
+          "right": "6%",
+          "top": "12%",
+          "width": "62%"
+        },
+        "depth": 1,
+        "title": "补全与悬停文档",
+        "text": "语言服务器由插件提供：补全、类型提示、跨文件重命名。写 MicroPython 也有现代编辑器的手感。"
+      },
+      {
+        "image": "pyrite/find-replace.webp",
+        "ratio": 5.7941,
+        "place": {
+          "left": "10%",
+          "bottom": "10%",
+          "width": "72%"
+        },
+        "depth": 1.8,
+        "title": "查找与替换",
+        "text": "查找栏浮在代码上方，不遮挡内容；实时计数，按 F3 在匹配之间跳转。"
+      }
+    ]
+  },
+  "connect": {
+    "title": "连接板子的每一种方式",
+    "words": [
+      "Raw REPL",
+      "Paste 模式",
+      "WebREPL",
+      "多设备会话",
+      "双向同步",
+      "硬件复位"
+    ]
+  }
+}
