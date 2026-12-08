@@ -1,0 +1,9 @@
+---
+/** Image with a caption. <Figure src="…" alt="…" caption="说明" wide /> */
+interface Props { src: string; alt: string; caption?: string; wide?: boolean; "data-crafting-line"?: number }
+const { src, alt, caption, wide = false, "data-crafting-line": sourceLine } = Astro.props;
+---
+<figure class:list={["prose-figure", { wide }]} data-crafting-line={sourceLine}>
+  <img src={src} alt={alt} loading="lazy" />
+  {(caption || Astro.slots.has("default")) && <figcaption>{caption}<slot /></figcaption>}
+</figure>

@@ -1,0 +1,149 @@
+---
+title: "写作指南：博客支持的 Markdown 与 MDX 语法"
+author: eliot-flowecho
+date: 2026-12-13
+summary: "给成员看的排版样张：每一种 Markdown 元素在这里渲染一次，写文章时照着用。"
+tags: [写作指南]
+draft: true
+---
+
+import Callout from "../../components/mdx/Callout.astro";
+import Figure from "../../components/mdx/Figure.astro";
+
+这篇文章是博客的排版样张，只在本地开发时显示。正文默认是中文段落，中间可以夹 English words、`inline code` 和数字 2026。**加粗**用来强调关键词，*斜体*在中文里不太好看，尽量少用；~~删除线~~表示作废的内容，<mark>高亮</mark>和 <kbd>Ctrl</kbd> + <kbd>S</kbd> 这样的按键也能直接写。
+
+链接写成 [PyriteIDE](https://github.com/pyrite-project/pyrite-ide)，裸网址 https://meow.flowecho.org 会自动变成链接。需要补充说明时用脚注[^1]，同一个脚注可以被引用多次[^1]，也可以有更长的注释[^long]。
+
+## 链接预览
+
+正文里的链接，鼠标停留一会儿会弹出预览卡片，比如 [PyriteSDK 仓库](https://github.com/pyrite-project/pyrite-sdk)、[一个 PR](https://github.com/pyrite-project/pyrite-ide/pull/15)、[MicroPython 文档](https://docs.micropython.org/en/latest/) 和 [一条推文](https://x.com/jack/status/20)。
+
+单独占一行的网址会直接展开成卡片：
+
+https://github.com/pyrite-project/pyrite-ide
+
+https://github.com/pyrite-project/pyrite-ide/releases/tag/v1.3.0
+
+https://x.com/jack/status/20
+
+https://docs.micropython.org/en/latest/
+
+## 标题与锚点
+
+鼠标移到标题上会出现链接图标，点击后网址会带上这一节的锚点，可以直接分享。二级标题会出现在目录里，三级标题在目录里缩进一级。
+
+### 三级标题
+
+#### 四级标题
+
+四级标题不进目录，用来在一节里再分小段。
+
+## 列表
+
+- 无序列表的一项
+- 可以嵌套
+  - 第二层
+    - 第三层
+- 回到第一层
+
+1. 有序列表
+2. 第二步
+   1. 嵌套的子步骤
+   2. 另一个子步骤
+3. 第三步
+
+- [x] 已完成的任务
+- [ ] 还没做的任务
+
+## 引用与提示
+
+> 引用别人的话放在这里。可以有多段。
+>
+> —— 出处
+
+> [!NOTE]
+> 备注：补充一些不影响阅读主线的信息。
+
+> [!TIP]
+> 提示：在设置里打开 Minimap 可以纵览整个文件。
+
+> [!IMPORTANT]
+> 重要：发布前请先备份设备上的文件。
+
+> [!WARNING]
+> 注意：流式传输模式可能在部分 MicroPython 固件中存在问题。
+
+> [!CAUTION]
+> 警告：这个操作会清空设备上的全部文件。
+
+<Callout type="tip" title="MDX 里的提示块">
+用 `<Callout>` 组件可以自定义标题，内容里照样能写 **Markdown**。
+</Callout>
+
+## 代码
+
+```python title="main.py"
+from machine import Pin
+import time
+
+led = Pin(2, Pin.OUT)  # [!code highlight]
+
+while True:
+    led.value(not led.value())
+    time.sleep(0.5)
+```
+
+```ts title="upload.ts"
+const port = await openSerial("/dev/ttyUSB0");
+await port.write(data); // [!code --]
+await port.write(data, { chunked: true }); // [!code ++]
+```
+
+```ts
+function connect(baudRate = 115200) {
+  return serial.open({ baudRate }); // [!code focus]
+}
+```
+
+```sh
+pyrite flash --port COM7 firmware.bin
+```
+
+## 表格
+
+| 模式 | 适用场景 | 速度 |
+| :--- | :--- | ---: |
+| 流式传输 | 大文件、固件支持良好时 | 快 |
+| 分块传输 | 兼容性优先 | 较慢 |
+| Raw REPL | 默认 | — |
+
+## 图片
+
+![PyriteIDE 在桌面端和手机上的界面](/assets/pyrite-ide-banner-2400.webp)
+
+<Figure src="/assets/meowpy-shot.webp" alt="MeowPy 论坛首页" caption="MeowPy 论坛首页。用 Figure 组件可以加图注。" />
+
+## 公式
+
+行内公式 $E = mc^2$，独立公式：
+
+$$
+\int_0^{2\pi} \sin^2 x \, dx = \pi
+$$
+
+## 折叠内容
+
+<details>
+<summary>点击展开更多信息</summary>
+
+折叠起来的内容，可以写长一点的说明或日志。
+
+</details>
+
+---
+
+分隔线上面是正文的最后一段。
+
+[^1]: 这是一条简短的脚注。
+
+[^long]: 这是一条较长的脚注，可以写好几句话，解释正文里不方便展开的背景，比如某个功能为什么这样设计。

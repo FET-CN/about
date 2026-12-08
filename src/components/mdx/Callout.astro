@@ -1,0 +1,13 @@
+---
+/**
+ * MDX callout. Same look as GitHub alerts in Markdown (> [!NOTE]), with an optional custom title.
+ * <Callout type="tip" title="小技巧">…</Callout>
+ */
+interface Props { type?: "note" | "tip" | "important" | "warning" | "caution"; title?: string; "data-crafting-line"?: number }
+const DEFAULT_TITLES = { note: "备注", tip: "提示", important: "重要", warning: "注意", caution: "警告" };
+const { type = "note", title, "data-crafting-line": sourceLine } = Astro.props;
+---
+<div class={`markdown-alert markdown-alert-${type}`} data-crafting-line={sourceLine}>
+  <p class="markdown-alert-title">{title ?? DEFAULT_TITLES[type]}</p>
+  <slot />
+</div>
