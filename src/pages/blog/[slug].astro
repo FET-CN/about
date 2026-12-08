@@ -1,0 +1,68 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import ArrowButton from "../../components/ArrowButton.astro";
+import BackLink from "../../components/BackLink.astro";
+import ArticleBody from "../../components/ArticleBody.astro";
+import "../../styles/blog.css";
+import { getPosts, listedPosts, memberHref, avatarAt, dotDate, type Post } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const listed = listedPosts(posts);
+  // Every post gets a page; "next" only walks the public list, so hidden posts never leak into it.
+  return posts.map((post) => {
+    const index = listed.indexOf(post);
+    const next = index >= 0 && listed.length > 1 ? listed[(index + 1) % listed.length] : null;
+    return { params: { slug: post.id }, props: { post, next } };
+  });
+}
+
+interface Props { post: Post; next: Post | null }
+const { post, next } = Astro.props;
+const { Content, headings } = await render(post);
+const author = post.author;
+const sourceHost = post.data.source ? new URL(post.data.source).hostname.replace(/^www\./, "") : null;
+/** Dev only: lets Crafting's preview map clicks back to fields. */
+const crafting = import.meta.env.DEV;
+---
+<Base page="article" title={post.data.title} description={post.data.summary} image={post.data.cover} noindex={post.data.visibility === "unlisted"}>
+  <div class="read-progress" aria-hidden="true"><i data-progress></i></div>
+  <main class="post-page" data-nav-label="博客">
+    <article>
+      <header class="post-head container">
+        <BackLink href="/blog/" label="全部文章" />
+        {post.data.tags.length > 0 && (
+          <p class="tags label">{post.data.tags.map((tag) => <a href={`/blog/?tag=${encodeURIComponent(tag)}`}>{tag}</a>)}</p>
+        )}
+        <h1 data-title data-crafting={crafting ? "title" : undefined}>{post.data.title}</h1>
+        {post.data.summary && <p class="summary" data-crafting={crafting ? "summary" : undefined}>{post.data.summary}</p>}
+        <div class="post-meta">
+          {author ? (
+            <a class="by" href={memberHref(author)}><img src={avatarAt(author.avatar, 80)} alt="" width="36" height="36" />{author.displayName}</a>
+          ) : (
+            <span>{post.data.author}</span>
+          )}
+          <time class="label" datetime={post.data.date.toISOString().slice(0, 10)}>{dotDate(post.data.date)}</time>
+          <span class="label">{post.minutes} 分钟读完</span>
+        </div>
+      </header>
+
+      {post.data.cover && <figure class="post-cover" data-cover data-crafting={crafting ? "cover" : undefined}><img src={post.data.cover} alt="" /></figure>}
+
+      <ArticleBody Content={Content} headings={headings} body={post.body ?? ""} />
+
+      {post.data.source && (
+        <p class="post-source container"><span class="inner"><a class="arrow-link has-arrow" href={post.data.source}>原文发布在 {sourceHost}<ArrowButton size="sm" /></a></span></p>
+      )}
+    </article>
+
+    {next && (
+      <a class="next-run" href={next.href} aria-label={`下一篇：${next.data.title}`}>
+        <span class="label">下一篇</span>
+        <span class="run" aria-hidden="true">{Array.from({ length: 4 }, () => <><span>{next.data.title}</span><span class="sep">//</span></>)}</span>
+      </a>
+    )}
+  </main>
+</Base>
+

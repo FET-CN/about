@@ -1,0 +1,30 @@
+---
+/** Rows of posts with a cursor-following cover preview. Motion: postListMotion(id) in scripts/posts.js. */
+import ArrowButton from "./ArrowButton.astro";
+import { avatarAt, dotDate, type Post } from "../lib/site";
+interface Props { posts: Post[]; id: string; showAuthor?: boolean }
+const { posts, id, showAuthor = true } = Astro.props;
+---
+{posts.length > 0 && (
+  <>
+    <ul class="post-list" data-post-list={id}>
+      {posts.map((post, index) => (
+        <li class="post-row" data-post-row data-tags={post.data.tags.join("|")}>
+          <a class="has-arrow" href={post.href} data-preview={post.data.cover ? index : undefined}>
+            <time class="date" datetime={post.data.date.toISOString().slice(0, 10)}>{dotDate(post.data.date)}</time>
+            <span class="title">{post.data.title}</span>
+            {showAuthor && post.author ? (
+              <span class="author"><img src={avatarAt(post.author.avatar, 64)} alt="" width="26" height="26" loading="lazy" />{post.author.displayName}</span>
+            ) : (
+              <span class="author minutes">{post.minutes} 分钟</span>
+            )}
+            <ArrowButton />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="preview post-preview" aria-hidden="true" data-post-preview={id}>
+      {posts.map((post) => <div class="slide">{post.data.cover && <img class="cover" src={post.data.cover} alt="" loading="lazy" />}</div>)}
+    </div>
+  </>
+)}

@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import PostList from "../../components/PostList.astro";
+import "../../styles/blog.css";
+import { getPosts, listedPosts, pad } from "../../lib/site";
+
+const posts = listedPosts(await getPosts());
+const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+---
+<Base page="blog" title="博客" description="FlowEcho 成员写的文章：发布说明、开发记录和想法。">
+  <main data-nav-label="博客">
+    <section class="blog-hero">
+      <div class="container">
+        <h1 data-title>博客</h1>
+        <div class="blog-hero-row">
+          <nav class="tags" aria-label="按标签筛选">
+            <a href="/blog/" data-tag="" aria-current="page">全部</a>
+            {tags.map((tag) => <a href={`/blog/?tag=${encodeURIComponent(tag)}`} data-tag={tag}>{tag}</a>)}
+          </nav>
+          <span class="label"><span data-count>{pad(posts.length)}</span> 篇</span>
+        </div>
+      </div>
+    </section>
+    <section class="blog-section blog-index">
+      <div class="container">
+        <PostList posts={posts} id="index" />
+        <p class="empty" hidden data-empty>这个标签下还没有文章。</p>
+      </div>
+    </section>
+  </main>
+</Base>

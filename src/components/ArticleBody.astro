@@ -1,0 +1,56 @@
+---
+/**
+ * The reading part of a long page (posts, static pages): the narrow-screen TOC bar, the prose, the
+ * fumadocs-style TOC, and the link-preview data. scripts/article.js drives all of it.
+ */
+import TocList from "./TocList.astro";
+import Callout from "./mdx/Callout.astro";
+import Figure from "./mdx/Figure.astro";
+import { previewsFor } from "../lib/link-previews.mjs";
+
+interface Props {
+  /** The rendered content component from astro:content's render(). */
+  Content: any;
+  headings: Array<{ depth: number; slug: string; text: string }>;
+  /** Raw Markdown, for the link previews it mentions. */
+  body: string;
+}
+const { Content, headings, body } = Astro.props;
+// h2 and h3 only; the footnotes section (h2 "脚注") lands at the end on its own.
+const toc = headings.filter((heading) => heading.depth >= 2 && heading.depth <= 3);
+const showToc = toc.length >= 2;
+const linkPreviews = previewsFor(body ?? "");
+// Available in every MDX file without an import.
+const mdxComponents = { Callout, Figure };
+---
+{showToc && (
+  <div class="toc-bar" data-toc-bar>
+    <button class="toc-bar-button" type="button" aria-expanded="false" aria-controls="toc-bar-panel" data-toc-bar-button>
+      <svg class="toc-ring" viewBox="0 0 18 18" aria-hidden="true"><circle class="ring-track" cx="9" cy="9" r="7.25" /><circle class="ring-value" cx="9" cy="9" r="7.25" data-toc-ring /></svg>
+      <span class="toc-bar-label"><span class="page">目录</span><span class="current" data-toc-current></span></span>
+      <svg class="toc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+    </button>
+    <div class="toc-bar-panel" id="toc-bar-panel"><div><div class="toc-scroll"><TocList headings={toc} /></div></div></div>
+  </div>
+)}
+
+<div class="post-body container">
+  <div class="prose" data-prose><Content components={mdxComponents} /></div>
+  {showToc && (
+    <nav class="toc" aria-labelledby="toc-title" data-toc>
+      <p class="toc-title" id="toc-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13" /></svg>
+        本页目录
+      </p>
+      <div class="toc-scroll" data-toc-scroll>
+        <div style="position:relative">
+          <svg class="toc-track" aria-hidden="true" data-toc-track><path fill="none" stroke-width="1" /></svg>
+          <svg class="toc-active" aria-hidden="true" data-toc-active><path fill="none" stroke-width="1" /></svg>
+          <span class="toc-thumb" aria-hidden="true" data-toc-thumb></span>
+          <TocList headings={toc} />
+        </div>
+      </div>
+    </nav>
+  )}
+  <script type="application/json" id="link-previews" set:html={JSON.stringify(linkPreviews).replace(/</g, "\\u003c")} />
+</div>
