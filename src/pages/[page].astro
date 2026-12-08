@@ -1,0 +1,33 @@
+---
+import { render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import BackLink from "../components/BackLink.astro";
+import ArticleBody from "../components/ArticleBody.astro";
+import "../styles/blog.css";
+import { getPages, dotDate } from "../lib/site";
+
+export async function getStaticPaths() {
+  return (await getPages()).map((page) => ({ params: { page: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { Content, headings } = await render(page);
+/** Dev only: lets Crafting's preview map clicks back to fields. */
+const crafting = import.meta.env.DEV;
+---
+<Base page="article" title={page.data.title} description={page.data.description}>
+  <div class="read-progress" aria-hidden="true"><i data-progress></i></div>
+  <main class="post-page static-page" data-nav-label={page.data.title}>
+    <article>
+      <header class="post-head container">
+        <BackLink href="/" label="首页" />
+        <h1 data-title data-crafting={crafting ? "title" : undefined}>{page.data.title}</h1>
+        {page.data.description && <p class="summary" data-crafting={crafting ? "description" : undefined}>{page.data.description}</p>}
+        {page.data.updated && (
+          <div class="post-meta"><span class="label">最后更新</span><time class="label" datetime={page.data.updated.toISOString().slice(0, 10)}>{dotDate(page.data.updated)}</time></div>
+        )}
+      </header>
+      <ArticleBody Content={Content} headings={headings} body={page.body ?? ""} />
+    </article>
+  </main>
+</Base>
