@@ -41,7 +41,7 @@ const initials = (name: string) => name.replace(/[^A-Za-z0-9]/g, "").slice(0, 2)
     <section class="manifesto" data-nav-label="关于">
       <div class="container">
         <span class="index">关于</span>
-        <p class="big" data-manifesto>FlowEcho 是一群第三方开发者。我们为掌控板与 MicroPython 写编辑器、命令行工具、扩展接口，也经营一个社区。代码都在 GitHub 上，以 AGPL 开源。</p>
+        <p class="big" data-manifesto>FlowEcho 是一群第三方开发者。我们为掌控板与 MicroPython 写编辑器、命令行工具和扩展接口。代码都在 GitHub 上，以 AGPL 开源。</p>
       </div>
     </section>
 
@@ -124,7 +124,7 @@ const initials = (name: string) => name.replace(/[^A-Za-z0-9]/g, "").slice(0, 2)
                 <span class="index">{pad(index + 2)}</span>
                 <span class="name">{project.name}</span>
                 <span class="summary">{project.summary}</span>
-                <span class="meta">{project.stats ? starsLabel(project.stats.stars) : "社区站点"}</span>
+                <span class="meta">{project.stats ? starsLabel(project.stats.stars) : "网站"}</span>
                 <ArrowButton />
                 {project.imageUrl && <span class="thumb"><img src={project.imageUrl} alt="" loading="lazy" /></span>}
               </a>

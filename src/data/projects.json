@@ -16,16 +16,6 @@
       "featured": true
     },
     {
-      "name": "MeowPy",
-      "summary": "MicroPython 技术讨论区",
-      "url": "https://meow.flowecho.org/",
-      "icon": "meowpy-dark.svg",
-      "iconLight": "meowpy-light.svg",
-      "image": "meowpy-shot.webp",
-      "accent": "#19b8b0",
-      "iconBg": "#11161c"
-    },
-    {
       "name": "PyriteSDK",
       "summary": "用 Python 为 PyriteIDE 编写扩展",
       "repo": "pyrite-project/pyrite-sdk",
