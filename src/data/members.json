@@ -73,7 +73,9 @@
           "url": "mailto:eliot@flowecho.org"
         }
       ],
-      "_source": "Taken from https://eliot.flowecho.org/ (about + projects), translated to Chinese."
+      "_source": "Taken from https://eliot.flowecho.org/ (about + projects), translated to Chinese.",
+      "avatar": "/assets/members/eliot-flowecho/avatar.webp",
+      "name": "Eliot"
     },
     {
       "github": "Can1425",
