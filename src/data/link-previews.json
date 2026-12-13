@@ -13,7 +13,7 @@
         "forks": 7,
         "language": "Dart"
       },
-      "fetchedAt": "2026-12-12T15:08:00.910Z"
+      "fetchedAt": "2026-12-13T04:41:12.394Z"
     },
     "https://meow.flowecho.org": {
       "kind": "page",
@@ -23,7 +23,7 @@
       "description": "以 MicroPython 为主的技术社区",
       "image": "https://meow.flowecho.org/uploads/default/original/1X/56b6f23af7906b18b55b24ffdda1ac629efab1d8.svg",
       "favicon": "https://meow.flowecho.org/uploads/default/optimized/1X/56b6f23af7906b18b55b24ffdda1ac629efab1d8_2_32x32.svg",
-      "fetchedAt": "2026-12-12T15:08:01.497Z"
+      "fetchedAt": "2026-12-13T04:41:13.661Z"
     },
     "https://github.com/pyrite-project/pyrite-sdk": {
       "kind": "github",
@@ -38,7 +38,7 @@
         "forks": 0,
         "language": "Python"
       },
-      "fetchedAt": "2026-12-12T15:08:02.068Z"
+      "fetchedAt": "2026-12-13T04:41:14.132Z"
     },
     "https://github.com/pyrite-project/pyrite-ide/pull/15": {
       "kind": "github",
@@ -52,7 +52,7 @@
       "author": "gxxk-dev",
       "createdAt": "2026-11-14T17:40:17Z",
       "description": "概述 本分支修复编辑器, 文件传输, 串口/设备, 同步与插件系统中的缺陷. 编辑器与文件 - 非 UTF-8/二进制文件不再触发第二次严格 UTF-8 读取; 只读标签不进入保存路径. - 保存结果显式化: 选择“保留编辑器内容”会真正写入; 取消保存不关闭标签; 慢速写入期间的输入保持未保存状态. - 移动/重命名后同步打开标签, 文档 handle 与文档注册表, 保留 encoding/B",
-      "fetchedAt": "2026-12-12T15:08:02.866Z"
+      "fetchedAt": "2026-12-13T04:41:14.893Z"
     },
     "https://docs.micropython.org/en/latest": {
       "kind": "page",
@@ -62,7 +62,7 @@
       "description": null,
       "image": null,
       "favicon": "https://docs.micropython.org/en/_static/favicon.ico",
-      "fetchedAt": "2026-12-12T15:08:05.026Z"
+      "fetchedAt": "2026-12-13T04:41:17.779Z"
     },
     "https://x.com/jack/status/20": {
       "kind": "x",
@@ -72,7 +72,7 @@
       "handle": "jack",
       "description": "just setting up my twttr",
       "date": "March 21, 2006",
-      "fetchedAt": "2026-12-12T15:08:05.476Z"
+      "fetchedAt": "2026-12-13T04:41:18.497Z"
     },
     "https://github.com/pyrite-project/pyrite-ide/releases/tag/v1.3.0": {
       "kind": "github",
@@ -84,7 +84,7 @@
       "tag": "v1.3.0",
       "author": "Can1425",
       "createdAt": "2026-11-28T12:53:50Z",
-      "fetchedAt": "2026-12-12T15:08:05.774Z"
+      "fetchedAt": "2026-12-13T04:41:18.831Z"
     },
     "https://github.com/pyrite-project/pyrite-ide/releases/tag/v1.1.0": {
       "kind": "github",
@@ -96,7 +96,7 @@
       "tag": "v1.1.0",
       "author": "Can1425",
       "createdAt": "2026-08-11T15:28:43Z",
-      "fetchedAt": "2026-12-12T15:08:06.090Z"
+      "fetchedAt": "2026-12-13T04:41:19.214Z"
     },
     "https://github.com/pyrite-project/pyrite-ide/releases/tag/v1.2.0": {
       "kind": "github",
@@ -108,7 +108,7 @@
       "tag": "v1.2.0",
       "author": "Can1425",
       "createdAt": "2026-10-07T05:26:51Z",
-      "fetchedAt": "2026-12-12T15:08:06.528Z"
+      "fetchedAt": "2026-12-13T04:41:19.606Z"
     },
     "https://github.com/pyrite-project/theme-plugins/releases": {
       "kind": "github",
@@ -123,7 +123,7 @@
         "forks": 0,
         "language": "Python"
       },
-      "fetchedAt": "2026-12-12T15:08:07.070Z"
+      "fetchedAt": "2026-12-13T04:41:20.288Z"
     },
     "https://github.com/pyrite-project/lsp-plugins/releases": {
       "kind": "github",
@@ -138,7 +138,7 @@
         "forks": 0,
         "language": "Python"
       },
-      "fetchedAt": "2026-12-12T15:08:07.574Z"
+      "fetchedAt": "2026-12-13T04:41:20.781Z"
     }
   }
 }
